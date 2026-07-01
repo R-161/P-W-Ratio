@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garage Check — Power-to-Weight Dyno Kiosk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="dash-header">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle headlights (light/dark mode)">
+      <svg class="lamp-icon" viewBox="0 0 40 24" aria-hidden="true">
+        <path class="lamp-glow" d="M2,12 L14,4 L14,20 Z"/>
+        <path class="lamp-body" d="M2,12 L14,4 L14,20 Z"/>
+        <line class="lamp-beam" x1="16" y1="7" x2="30" y2="4"/>
+        <line class="lamp-beam" x1="16" y1="12" x2="34" y2="12"/>
+        <line class="lamp-beam" x1="16" y1="17" x2="30" y2="20"/>
+      </svg>
+      <span class="toggle-label" id="toggleLabel">LIGHTS ON</span>
+    </button>
+
+    <div class="gauge-wrap" aria-hidden="true">
+      <svg class="gauge" viewBox="0 0 200 110">
+        <path class="zone zone-green"  d="M20,100 A80,80 0 0,1 66,27"/>
+        <path class="zone zone-yellow" d="M66,27 A80,80 0 0,1 134,27"/>
+        <path class="zone zone-orange" d="M134,27 A80,80 0 0,1 168,66"/>
+        <path class="zone zone-red"    d="M168,66 A80,80 0 0,1 180,100"/>
+        <line id="needle" x1="100" y1="100" x2="100" y2="30" class="needle"/>
+        <circle cx="100" cy="100" r="6" class="needle-hub"/>
+      </svg>
+    </div>
+    <h1>GARAGE<span class="dot">•</span>CHECK</h1>
+    <p class="tagline">Power-to-weight self-check for your build</p>
+  </header>
+
+  <main class="layout">
+
+    <section class="panel form-panel">
+      <h2 class="panel-title">Build Sheet</h2>
+      <form id="dynoForm" novalidate>
+
+        <div class="field">
+          <label for="owner">Owner / Driver</label>
+          <input type="text" id="owner" name="owner" placeholder="e.g. Rico" required>
+        </div>
+
+        <div class="field">
+          <label for="car">Car / Chassis</label>
+          <input type="text" id="car" name="car" placeholder="e.g. Civic EG6" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="weight">Curb Weight (kg)</label>
+            <input type="number" id="weight" name="weight" min="1" step="1" placeholder="1050" required>
+          </div>
+          <div class="field">
+            <label for="hp">Power (whp)</label>
+            <input type="number" id="hp" name="hp" min="1" step="1" placeholder="130" required>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Run the Numbers</button>
+      </form>
+    </section>
+
+    <section class="panel readout-panel" id="readoutPanel">
+      <div class="readout-corners" aria-hidden="true">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+      </div>
+      <h2 class="panel-title">Readout</h2>
+
+      <div class="readout-empty" id="readoutEmpty">
+        <p>NO DATA</p>
+        <span>Enter build specs to get a rating</span>
+      </div>
+
+      <div class="readout-result hidden" id="readoutResult">
+        <p class="readout-label">KG / HP</p>
+        <p class="readout-value" id="resultRatio">--</p>
+        <p class="readout-category" id="resultCategory">—</p>
+        <p class="readout-name" id="resultCar"></p>
+        <p class="readout-message" id="resultMessage"></p>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <h2 class="panel-title">Garage Log</h2>
+      <div class="log" id="historyList">
+        <p class="log-empty" id="logEmpty">No builds checked yet this session.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>De La Salle University – Dasmariñas · Garage Check Kiosk</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
